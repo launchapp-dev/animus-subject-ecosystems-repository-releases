@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-ecosystems-repository-releases"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "ecosyste.ms repository releases subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-ecosystems-repository-releases"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "ecosystems.repository.release/list",
+  "ecosystems.repository.release/get",
+  "ecosystems.repository.release/schema",
+  "health/check",
+]
+subject_kinds = ["ecosystems.repository.release"]
+
+[[env]]
+key = "ECOSYSTEMS_HOST"
+description = "ecosyste.ms repository host name, for example GitHub, GitLab, or Bitbucket."
+required = true
+
+[[env]]
+key = "ECOSYSTEMS_REPOSITORY"
+description = "Repository full name to query, for example facebook/react."
+required = true
+
+[[env]]
+key = "ECOSYSTEMS_API_URL"
+description = "Optional ecosyste.ms Repos API base URL. Defaults to https://repos.ecosyste.ms/api/v1."
+required = false
+
+[[env]]
+key = "ECOSYSTEMS_WEB_URL"
+description = "Optional ecosyste.ms Repos web base URL. Defaults to https://repos.ecosyste.ms."
+required = false
+
+[[env]]
+key = "ECOSYSTEMS_MAILTO"
+description = "Optional email address for ecosyste.ms polite API rate-limit pool."
+required = false
+
+[[env]]
+key = "ECOSYSTEMS_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "ECOSYSTEMS_LIMIT"
+description = "Optional list page size from 1 to 1000. Defaults to 100."
+required = false
